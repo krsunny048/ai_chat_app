@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>AI Chat</title>
+</head>
+<body>
+    <h1 class="title">AI Chat</h1>
+
+<div class="chatbox">
+    <input type="text" id="prompt" placeholder="Ask something">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<h2>Response:</h2>
+
+<div class="answer">
+    <div id="answer"></div>
+</div>
+
+    <script>
+        async function sendMessage() {
+
+            const msg = document.getElementById("prompt").value;
+
+            const response = await fetch("http://localhost:3000/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: msg
+                })
+            });
+
+            const data = await response.text();
+
+            document.getElementById("answer").innerText ="GEMINI ANSWER:-"+ data;
+        }
+    </script>
+
+</body>
+</html>
